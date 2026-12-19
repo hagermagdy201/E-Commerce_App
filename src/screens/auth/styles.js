@@ -38,7 +38,7 @@ const styles = StyleSheet.create({
   passwordLabel: {
     marginTop: 22,
   },
-  signInButton: {
+  signUpButton: {
     width: "40%",
     alignItems: "center",
     borderWidth: 1,
@@ -48,7 +48,7 @@ const styles = StyleSheet.create({
     borderRadius: 8,
     backgroundColor: "#3c6eafd1",
   },
-  signInButtonText: {
+  signUpButtonText: {
     fontWeight: "bold",
     color: "white",
   },

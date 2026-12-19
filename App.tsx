@@ -1,30 +1,36 @@
-import { registerRootComponent } from "expo";
-
 import { NavigationContainer } from "@react-navigation/native";
 import { createNativeStackNavigator } from "@react-navigation/native-stack";
+import { registerRootComponent } from "expo";
+import React from "react";
 
-import SignInScreen from "./src/screens/auth/signin";
+export type RootStackParamList = {
+  SignUp: undefined;
+  Home: undefined;
+};
+
+import SignUpScreen from "./src/screens/auth/signup";
 import HomeScreen from "./src/screens/home/home";
 
-const Stack = createNativeStackNavigator();
+const Stack = createNativeStackNavigator<RootStackParamList>();
 
 const Navigator = () => {
   return (
     <NavigationContainer>
       <Stack.Navigator
-        initialRouteName="SignIn"
+        initialRouteName="SignUp"
         screenOptions={{ headerShown: false }}
       >
-        <Stack.Screen name="SignIn" component={SignInScreen} />
+        <Stack.Screen name="SignUp" component={SignUpScreen} />
         <Stack.Screen name="Home" component={HomeScreen} />
       </Stack.Navigator>
     </NavigationContainer>
   );
 };
 
-function App() {
+function App(): React.JSX.Element {
   return <Navigator />;
 }
 
-registerRootComponent(App);
+registerRootComponent(App); // Registers App as the entry point
+
 export default App;
